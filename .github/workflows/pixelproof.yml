@@ -44,7 +44,7 @@ jobs:
           NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
           TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROOF_EXECUTOR: docker
+          PROOF_EXECUTOR: local
         run: |
           PR="${{ github.event.pull_request.number || inputs.pr || github.event.client_payload.pr }}"
           echo "Reviewing PR #$PR on $GITHUB_REPOSITORY"
