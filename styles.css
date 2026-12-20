@@ -116,11 +116,23 @@ body {
 /* ---------- mobile ---------- */
 @media (max-width: 640px) {
   .site-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
     padding: 14px 18px;
   }
-  .nav { flex-wrap: wrap; gap: 14px; }
+  /* "fix": keep the nav reachable without a hamburger */
+  .nav {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: auto;
+    gap: 10px;
+    background: transparent;
+    z-index: 1;
+  }
+  .nav a { font-size: 13px; }
+  .logo { z-index: 0; }
   .hero { padding-top: 44px; }
 }
