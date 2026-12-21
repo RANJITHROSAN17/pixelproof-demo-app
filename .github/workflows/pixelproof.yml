@@ -74,6 +74,9 @@ jobs:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROOF_EXECUTOR: local
+          # Showcase: opt-in follow-up — request_changes findings become a
+          # GitHub issue via Composio (skips honestly when not connected).
+          PROOF_FOLLOWUP_ISSUE: "1"
         run: |
           PR="${{ github.event.pull_request.number || inputs.pr || github.event.client_payload.pr }}"
           echo "Reviewing PR #$PR on $GITHUB_REPOSITORY"
